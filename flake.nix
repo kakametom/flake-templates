@@ -38,6 +38,17 @@
             - Go のバージョンは go.mod の `go 1.xx` 行で決まる（go.mod が無ければ nixpkgs の最新）
           '';
         };
+
+        node = {
+          path = ./node;
+          description = "Node.js devShell (pnpm + direnv)";
+          welcomeText = ''
+            # Node.js template
+            - `pnpm init` でプロジェクトを作成、`pnpm add <pkg>` で依存を追加
+            - `direnv allow` で devShell を有効化
+            - Node.js のバージョンは `.node-version` のメジャー版で変更（例: `22`）
+          '';
+        };
       };
     };
 }

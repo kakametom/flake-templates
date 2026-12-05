@@ -9,6 +9,7 @@
   - `rust/` — rust-overlay + `rust-toolchain.toml` による devShell、direnv 対応。
   - `python/` — Nix の Python（`.python-version` で選択）+ uv + ruff の devShell、direnv 対応。依存は uv が `.venv` で管理する。
   - `go/` — go.mod の `go 1.xx` 行から `pkgs.go_1_xx` を選ぶ devShell（gopls / gotools / golangci-lint / delve）、direnv 対応。`GOTOOLCHAIN=local`。
+  - `node/` — `.node-version` のメジャー版から `pkgs.nodejs_xx` を選ぶ devShell（pnpm）、direnv 対応。
 
 ## テンプレート追加の手順
 
