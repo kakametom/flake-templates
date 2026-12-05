@@ -6,13 +6,13 @@
 
 ```sh
 # 一覧
-nix flake show github:<user>/flake-templates
+nix flake show github:kakametom/flake-templates
 
 # 新規ディレクトリに展開
-nix flake new -t github:<user>/flake-templates#rust my-project
+nix flake new -t github:kakametom/flake-templates#rust my-project
 
 # 既存ディレクトリに展開
-nix flake init -t github:<user>/flake-templates#rust
+nix flake init -t github:kakametom/flake-templates#rust
 
 # ローカルから
 nix flake init -t ~/Work/flake-templates#rust
