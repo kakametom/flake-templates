@@ -1,6 +1,6 @@
 # flake-templates
 
-個人用の Nix flake テンプレート集。
+個人用の Nix flake テンプレート集。各テンプレートは言語ごとの devShell と direnv 設定を提供する。
 
 ## 使い方
 
@@ -9,27 +9,25 @@
 nix flake show github:kakametom/flake-templates
 
 # 新規ディレクトリに展開
-nix flake new -t github:kakametom/flake-templates#rust my-project
+nix flake new -t github:kakametom/flake-templates#<name> my-project
 
 # 既存ディレクトリに展開
-nix flake init -t github:kakametom/flake-templates#rust
-
-# ローカルから
-nix flake init -t ~/Work/flake-templates#rust
+nix flake init -t github:kakametom/flake-templates#<name>
 ```
+
+展開後は `git add -A` してから `direnv allow`（または `nix develop`）で devShell に入る。
 
 ## テンプレート
 
-| 名前 | 内容 |
-| ---- | ---- |
-| `rust` | rust-overlay + `rust-toolchain.toml` による devShell、direnv 対応 |
-| `python` | Nix の Python（`.python-version` で選択）+ uv + ruff の devShell、direnv 対応 |
-| `go` | go.mod の go ディレクティブで Go を選択 + gopls / golangci-lint / delve の devShell、direnv 対応 |
-| `node` | Node.js（`.node-version` で選択）+ pnpm の devShell、direnv 対応 |
+| 名前 | 内容 | バージョンの決め方 | ドキュメント |
+| ---- | ---- | ---- | ---- |
+| `rust` | rust-overlay の Rust ツールチェーン | `rust-toolchain.toml` | [docs/templates/rust.md](docs/templates/rust.md) |
+| `python` | Python + uv + ruff | `.python-version` | [docs/templates/python.md](docs/templates/python.md) |
+| `go` | Go + gopls / gotools / golangci-lint / delve | `go.mod` の `go` 行 | [docs/templates/go.md](docs/templates/go.md) |
+| `node` | Node.js + pnpm | `.node-version` | [docs/templates/node.md](docs/templates/node.md) |
+| `void` | TypeScript / Void（Cloudflare Workers）+ pnpm + cf + Playwright + mise | `.node-version` | [docs/templates/void.md](docs/templates/void.md) |
 
-## テンプレートの追加
+## ドキュメント
 
-1. `<name>/` ディレクトリを作り、`flake.nix` などを置く
-2. ルートの `flake.nix` の `templates` にエントリを追加
-3. `git add` する（flake は git 管理下のファイルしか参照しない）
-4. `nix flake show .` で確認
+- [docs/templates/](docs/templates/) — テンプレートごとの使い方と注意点
+- [docs/contributing.md](docs/contributing.md) — テンプレートの追加手順・規約・検証方法

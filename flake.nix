@@ -49,6 +49,19 @@
             - Node.js のバージョンは `.node-version` のメジャー版で変更（例: `22`）
           '';
         };
+
+        void = {
+          path = ./void;
+          description = "TypeScript / Void (Cloudflare Workers) devShell (pnpm + cf + Playwright + mise + direnv)";
+          welcomeText = ''
+            # Void template
+            Void のプロジェクトを作ってから、その中でこのテンプレートを展開する想定。
+            - `echo .direnv/ >> .gitignore && git add -A && direnv allow` で devShell を有効化
+            - Playwright は Nix のブラウザに合わせて `pnpm add -D @playwright/test@$NIX_PLAYWRIGHT_VERSION`
+            - Node.js のバージョンは `.node-version` のメジャー版で変更
+            - 詳細: https://github.com/kakametom/flake-templates/blob/main/docs/templates/void.md
+          '';
+        };
       };
     };
 }
