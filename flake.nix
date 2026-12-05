@@ -27,6 +27,17 @@
               `uv init` の後で下げる場合は `pyproject.toml` の `requires-python` も直す
           '';
         };
+
+        go = {
+          path = ./go;
+          description = "Go devShell (gopls + golangci-lint + delve + direnv)";
+          welcomeText = ''
+            # Go template
+            - `go mod init <module>` でプロジェクトを作成し、`git add go.mod`
+            - `direnv allow` で devShell を有効化
+            - Go のバージョンは go.mod の `go 1.xx` 行で決まる（go.mod が無ければ nixpkgs の最新）
+          '';
+        };
       };
     };
 }
