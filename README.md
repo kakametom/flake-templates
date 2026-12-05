@@ -23,6 +23,7 @@ nix flake init -t ~/Work/flake-templates#rust
 | 名前 | 内容 |
 | ---- | ---- |
 | `rust` | rust-overlay + `rust-toolchain.toml` による devShell、direnv 対応 |
+| `python` | Nix の Python（`.python-version` で選択）+ uv + ruff の devShell、direnv 対応 |
 
 ## テンプレートの追加
 

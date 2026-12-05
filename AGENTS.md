@@ -7,6 +7,7 @@
 - `flake.nix` — `templates.<name>` を公開するだけ。inputs は持たない（`outputs = { self }: ...`）。
 - `<name>/` — 各テンプレート本体。ディレクトリの中身がそのまま展開先にコピーされる。
   - `rust/` — rust-overlay + `rust-toolchain.toml` による devShell、direnv 対応。
+  - `python/` — Nix の Python（`.python-version` で選択）+ uv + ruff の devShell、direnv 対応。依存は uv が `.venv` で管理する。
 
 ## テンプレート追加の手順
 
