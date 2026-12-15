@@ -1,6 +1,6 @@
 # flake-templates
 
-個人用の Nix flake テンプレート集。各テンプレートは言語ごとの devShell と direnv 設定を提供する。
+個人用の Nix flake テンプレート集。各テンプレートはdevShell と direnv 設定を提供する。
 
 ## 使い方
 
@@ -25,6 +25,7 @@ nix flake init -t github:kakametom/flake-templates#<name>
 | `python` | Python + uv + ruff | `.python-version` | [docs/templates/python.md](docs/templates/python.md) |
 | `go` | Go + gopls / gotools / golangci-lint / delve | `go.mod` の `go` 行 | [docs/templates/go.md](docs/templates/go.md) |
 | `node` | Node.js + pnpm | `.node-version` | [docs/templates/node.md](docs/templates/node.md) |
+| `kubernetes` | Kubernetes 学習用の kind + kubectl（接続設定はプロジェクト内） | ツールは nixpkgs、ノードは kind の既定イメージまたは `kind.yaml` | [docs/templates/kubernetes.md](docs/templates/kubernetes.md) |
 | `void` | TypeScript / Void（Cloudflare Workers）+ pnpm + cf + Playwright + mise | `.node-version` | [docs/templates/void.md](docs/templates/void.md) |
 
 ## ドキュメント
