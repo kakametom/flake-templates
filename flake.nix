@@ -50,6 +50,19 @@
           '';
         };
 
+        kubernetes = {
+          path = ./kubernetes;
+          description = "Kubernetes devShell (kind + kubectl + direnv)";
+          welcomeText = ''
+            # Kubernetes 学習用テンプレート
+            - Docker を起動し、プロジェクトのルートで `direnv allow` を実行
+            - `kind create cluster --config kind.yaml` でクラスタを作成し、`kubectl get nodes` で確認
+            - クラスタ名は展開先のパスから決まり、接続設定とキャッシュは `.direnv/kube/` に保存
+            - 学習後は `kind delete cluster` で削除
+            - nginx を動かす手順は展開先の `README.md` を参照
+          '';
+        };
+
         void = {
           path = ./void;
           description = "TypeScript / Void (Cloudflare Workers) devShell (pnpm + cf + Playwright + mise + direnv)";
